@@ -15,18 +15,15 @@ export function AuthScreen({
 }) {
   return (
     <main className="auth-page">
-      <section className="auth-art" aria-label="An illustrated observatory under a learning sky">
-        <div className="sky-stars" aria-hidden="true">
-          {Array.from({ length: 26 }).map((_, index) => <i key={index} />)}
-        </div>
-        <div className="observatory" aria-hidden="true">
-          <span className="dome" />
-          <span className="building" />
-          <span className="telescope">⌕</span>
-        </div>
-        <div className="auth-quote">
-          <p>“The important thing is not to stop questioning.”</p>
-          <span>— Albert Einstein</span>
+      <section className="auth-art" aria-label="Aster Academy portal introduction">
+        <div className="auth-institution">
+          <span className="auth-monogram" aria-hidden="true">A</span>
+          <p>Aster Academy</p>
+          <h2>Courses, assignments, and feedback in one secure place.</h2>
+          <dl>
+            <div><dt>3</dt><dd>current courses</dd></div>
+            <div><dt>1</dt><dd>student portal</dd></div>
+          </dl>
         </div>
       </section>
       <section className="auth-panel">

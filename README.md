@@ -1,9 +1,8 @@
 # Aster Academy Learning Portal
 
-A production-oriented learning management platform for Aster Academy. It
-combines familiar classroom workflows with **The Aster Learning Sky**: courses
-are constellations, units are star clusters, and completed work illuminates a
-student’s progress without rankings or public comparison.
+A production-oriented learning management platform for Aster Academy. The
+interface uses an institutional, content-first design for the academy’s current
+Mathematics, Computer Science, and Humanities classes.
 
 The repository contains a multi-role Next.js application, a normalized
 Supabase/PostgreSQL schema, row-level security policies, private storage rules,
@@ -12,8 +11,9 @@ development seed data, unit tests, browser tests, and deployment guidance.
 ## Current implementation
 
 - Secure email/password login, recovery, invitation, and session-error screens
-- Student dashboard, course constellations, coursework, assignment submission,
-  calendar, notifications, search, grades, and preferences
+- Student dashboard, three current courses, coursework, a submission window
+  with written responses, file uploads, and links, plus calendar,
+  notifications, search, grades, and preferences
 - Instructor dashboard, review queue, rubric/grade return action, gradebook,
   and course creation action
 - Administrator overview, user management, branding, and immutable audit log
@@ -22,8 +22,8 @@ development seed data, unit tests, browser tests, and deployment guidance.
 - Server-time late status, immutable submission events, and released-grade
   separation
 - Private course-file bucket with organization-scoped storage policies
-- Responsive desktop, tablet, and mobile layouts; keyboard focus; text
-  equivalents for constellation graphics; reduced-motion support
+- Responsive desktop, tablet, and mobile layouts; keyboard focus, clear form
+  labels, restrained motion, and a consistent type and spacing system
 
 The interface includes a development preview because hosted Supabase
 credentials are intentionally not committed. When Supabase is configured,
@@ -113,8 +113,8 @@ These fictional accounts exist only after `supabase db reset`. They all use:
 | Role | Email |
 |---|---|
 | Administrator | `admin@aster-academy.example.test` |
-| Instructor | `nova.fields@aster-academy.example.test` |
-| Instructor | `lila.quill@aster-academy.example.test` |
+| Instructor | `elena.park@aster-academy.example.test` |
+| Instructor | `adrian.cole@aster-academy.example.test` |
 | Student | `maya.rivera@aster-academy.example.test` |
 | Student | `theo.brooks@aster-academy.example.test` |
 | Student | `nia.patel@aster-academy.example.test` |
@@ -137,9 +137,10 @@ npm run test:e2e
 build. GitHub Actions runs the browser suite separately.
 
 Unit coverage includes date/late calculations, role permissions, grades,
-submission transitions, files, notifications, and constellation progress.
-Browser coverage exercises the student dashboard, instructor review and
-gradebook, administrator audit surface, and privacy-conscious recovery copy.
+submission transitions, file validation, notifications, and progress.
+Browser coverage exercises the student dashboard, submission window,
+instructor review and gradebook, administrator audit surface, and
+privacy-conscious recovery copy.
 
 ## Supabase production setup
 

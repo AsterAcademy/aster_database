@@ -3,7 +3,6 @@ import {
   buildNotification,
   calculatePercentage,
   canTransitionSubmission,
-  constellationProgress,
   isLate,
   normalizeFilename,
   validateFile,
@@ -57,20 +56,9 @@ describe("file validation", () => {
 
 describe("notification generation", () => {
   it("creates a scoped target and supportive copy", () => {
-    expect(buildNotification("work_returned", { assignmentTitle: "Moon Journal", assignmentId: "abc" })).toMatchObject({
+    expect(buildNotification("work_returned", { assignmentTitle: "Primary Source Reflection", assignmentId: "abc" })).toMatchObject({
       title: "Your instructor returned this assignment",
       targetPath: "/assignments/abc",
-    });
-  });
-});
-
-describe("constellation progress", () => {
-  it("clamps impossible values and supplies a text equivalent", () => {
-    expect(constellationProgress(12, 10)).toEqual({
-      completed: 10,
-      total: 10,
-      percent: 100,
-      label: "10 of 10 assignments completed",
     });
   });
 });

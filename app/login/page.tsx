@@ -12,9 +12,9 @@ export default async function LoginPage({
   const configured = isSupabaseConfigured();
   return (
     <AuthScreen
-      eyebrow="The Aster Learning Sky"
+      eyebrow="Student and staff portal"
       title="Welcome back to Aster Academy"
-      description="Sign in to continue exploring your courses, assignments, and feedback."
+      description="Sign in to access courses, submit assignments, and review feedback."
     >
       {error && <div className="error-message" role="alert">{error}</div>}
       <form className="auth-form" action={configured ? signIn : undefined}>

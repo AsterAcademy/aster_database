@@ -4,13 +4,32 @@ test("student preview answers the core dashboard questions", async ({ page }) =>
   await page.goto("/dashboard");
   await expect(page.getByRole("heading", { name: "Good evening, Maya." })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Upcoming work" })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Course constellations" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your classes" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Mathematics" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Computer Science" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Humanities" })).toBeVisible();
   await expect(page.getByText("7 of 10 complete")).toBeVisible();
+});
+
+test("student can use the assignment submission window", async ({ page }) => {
+  await page.goto("/assignments/20000000-0000-0000-0000-000000000001");
+  await expect(page.getByRole("heading", { name: "Turn in your work" })).toBeVisible();
+  await page.locator('input[name="submissionFile"]').setInputFiles({
+    name: "linear-models.pdf",
+    mimeType: "application/pdf",
+    buffer: Buffer.from("Aster Academy sample submission"),
+  });
+  const selectedFiles = await page
+    .locator('input[name="submissionFile"]')
+    .evaluate((input: HTMLInputElement) => input.files?.length);
+  expect(selectedFiles).toBe(1);
+  await page.getByRole("button", { name: "Submit work" }).click();
+  await expect(page.getByText("Your work has been submitted.")).toBeVisible();
 });
 
 test("instructor can reach the review and gradebook surfaces", async ({ page }) => {
   await page.goto("/instructor");
-  await expect(page.getByRole("heading", { name: "Welcome back, Dr. Fields." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Welcome back, Dr. Park." })).toBeVisible();
   await page.getByRole("link", { name: "Open review queue" }).click();
   await expect(page.getByRole("heading", { name: "Review queue" })).toBeVisible();
   await page.goto("/instructor/gradebook");

@@ -16,7 +16,7 @@ export function Brand({ compact = false }: { compact?: boolean }) {
         />
       ) : (
         <span className="brand-mark" aria-hidden="true">
-          ✦
+          A
         </span>
       )}
       {!compact && (

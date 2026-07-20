@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
     headerStore.get("x-forwarded-proto") ?? (host.startsWith("localhost") ? "http" : "https");
   const origin = `${protocol}://${host}`;
   const description =
-    "A secure learning portal where Aster Academy students, instructors, and administrators grow their learning sky.";
+    "A secure learning portal for Aster Academy courses, assignments, submissions, grades, and administration.";
 
   return {
     metadataBase: new URL(origin),
@@ -27,13 +27,11 @@ export async function generateMetadata(): Promise<Metadata> {
       url: origin,
       title: "Aster Academy Learning Portal",
       description,
-      images: [{ url: `${origin}/og.png`, width: 1536, height: 1024, alt: "Aster Academy Learning Portal beneath a learning sky." }],
     },
     twitter: {
-      card: "summary_large_image",
+      card: "summary",
       title: "Aster Academy Learning Portal",
       description,
-      images: [`${origin}/og.png`],
     },
   };
 }

@@ -23,12 +23,13 @@ export type Profile = {
 export type CourseSummary = {
   id: string;
   title: string;
+  subject: "math" | "computer-science" | "humanities";
+  courseCode: string;
   instructor: string;
   nextAssignment: string;
   progressCompleted: number;
   progressTotal: number;
   announcements: number;
-  constellationSeed: number;
 };
 
 export type AssignmentSummary = {
@@ -88,17 +89,6 @@ export function canTransitionSubmission(
   return (role === "student" ? studentTransitions : instructorTransitions)[
     from
   ].includes(to);
-}
-
-export function constellationProgress(completed: number, total: number) {
-  const safeTotal = Math.max(0, total);
-  const safeCompleted = Math.min(Math.max(0, completed), safeTotal);
-  return {
-    completed: safeCompleted,
-    total: safeTotal,
-    percent: safeTotal === 0 ? 0 : Math.round((safeCompleted / safeTotal) * 100),
-    label: `${safeCompleted} of ${safeTotal} assignments completed`,
-  };
 }
 
 export function normalizeFilename(filename: string) {

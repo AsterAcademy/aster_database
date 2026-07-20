@@ -19,7 +19,6 @@ type MembershipRow = {
   courses: {
     id: string;
     title: string;
-    constellation_seed: number;
   };
 };
 
@@ -30,6 +29,17 @@ type AssignmentRow = {
   points_possible: number | string | null;
   courses: { title: string };
 };
+
+function subjectForCourse(title: string): CourseSummary["subject"] {
+  const normalized = title.toLowerCase();
+  if (normalized.includes("computer") || normalized.includes("coding")) {
+    return "computer-science";
+  }
+  if (normalized.includes("humanit") || normalized.includes("history") || normalized.includes("literature")) {
+    return "humanities";
+  }
+  return "math";
+}
 
 export async function getPortalData(): Promise<PortalData | null> {
   if (
@@ -61,7 +71,7 @@ export async function getPortalData(): Promise<PortalData | null> {
   const { data: memberships, error: membershipError } = await supabase
     .from("course_memberships")
     .select(
-      "course_id, courses(id,title,constellation_seed), membership_role",
+      "course_id, courses(id,title), membership_role",
     )
     .eq("profile_id", user.id)
     .eq("enrollment_status", "active");
@@ -79,12 +89,18 @@ export async function getPortalData(): Promise<PortalData | null> {
   const courses: CourseSummary[] = membershipRows.map((membership) => ({
     id: membership.courses.id,
     title: membership.courses.title,
+    subject: subjectForCourse(membership.courses.title),
+    courseCode:
+      subjectForCourse(membership.courses.title) === "computer-science"
+        ? "CS"
+        : subjectForCourse(membership.courses.title) === "humanities"
+          ? "HUM"
+          : "MATH",
     instructor: membership.membership_role === "instructor" ? "You" : "Aster Academy",
     nextAssignment: "Open course to continue",
     progressCompleted: 0,
     progressTotal: 0,
     announcements: 0,
-    constellationSeed: membership.courses.constellation_seed,
   }));
 
   const { data: assignmentRows, error: assignmentError } = await supabase

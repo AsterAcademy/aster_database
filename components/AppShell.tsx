@@ -5,11 +5,11 @@ import { signOut } from "@/app/actions";
 import { Brand } from "./Brand";
 
 const sharedLinks = [
-  ["/dashboard", "⌂", "Dashboard"],
-  ["/courses", "✦", "Courses"],
-  ["/calendar", "□", "Calendar"],
-  ["/notifications", "◌", "Notifications"],
-  ["/search", "⌕", "Search"],
+  ["/dashboard", "Dashboard"],
+  ["/courses", "Courses"],
+  ["/calendar", "Calendar"],
+  ["/notifications", "Notifications"],
+  ["/search", "Search"],
 ] as const;
 
 export function AppShell({
@@ -26,17 +26,17 @@ export function AppShell({
   const roleLinks =
     profile.role === "administrator"
       ? [
-          ["/admin", "◇", "Admin"],
-          ["/admin/users", "♙", "Users"],
-          ["/admin/audit", "≡", "Audit log"],
+          ["/admin", "Admin"],
+          ["/admin/users", "Users"],
+          ["/admin/audit", "Audit log"],
         ]
       : profile.role === "instructor"
         ? [
-            ["/instructor", "◇", "Instructor"],
-            ["/instructor/review", "✓", "Review queue"],
-            ["/instructor/gradebook", "▦", "Gradebook"],
+            ["/instructor", "Instructor"],
+            ["/instructor/review", "Review queue"],
+            ["/instructor/gradebook", "Gradebook"],
           ]
-        : [["/grades", "▦", "My grades"]];
+        : [["/grades", "My grades"]];
 
   return (
     <div className="app-frame">
@@ -48,7 +48,7 @@ export function AppShell({
           <Brand />
         </Link>
         <nav aria-label="Primary navigation">
-          {[...sharedLinks, ...roleLinks].map(([href, icon, label]) => (
+          {[...sharedLinks, ...roleLinks].map(([href, label]) => (
             <Link
               href={href}
               key={href}
@@ -58,7 +58,6 @@ export function AppShell({
                   : "nav-link"
               }
             >
-              <span aria-hidden="true">{icon}</span>
               {label}
             </Link>
           ))}
@@ -91,9 +90,8 @@ export function AppShell({
         {children}
       </main>
       <nav className="mobile-nav" aria-label="Mobile navigation">
-        {sharedLinks.slice(0, 4).map(([href, icon, label]) => (
+        {sharedLinks.slice(0, 4).map(([href, label]) => (
           <Link href={href} key={href}>
-            <span aria-hidden="true">{icon}</span>
             <small>{label}</small>
           </Link>
         ))}

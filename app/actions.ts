@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { assertPermission } from "@/lib/permissions";
-import type { AppRole } from "@/lib/domain";
+import { normalizeFilename, validateFile, type AppRole } from "@/lib/domain";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 const signInSchema = z.object({
@@ -69,7 +69,6 @@ export async function createCourse(formData: FormData) {
       slug,
       organization_id: profile.organization_id,
       created_by: profile.id,
-      constellation_seed: Math.floor(Math.random() * 2147483647),
     })
     .select("id")
     .single();
@@ -97,17 +96,74 @@ const submitSchema = z.object({
 export async function submitAssignment(formData: FormData) {
   const { supabase, profile } = await currentProfile();
   assertPermission(profile.role, "submission:own");
+  const fileEntry = formData.get("submissionFile");
+  const uploadedFile = typeof fileEntry === "string" ? null : fileEntry as File | null;
+  const submissionFile =
+    uploadedFile && (uploadedFile.size ?? 0) > 0 ? uploadedFile : null;
   const values = submitSchema.parse({
     assignmentId: formData.get("assignmentId"),
     textResponse: formData.get("textResponse") || undefined,
     submittedUrl: formData.get("submittedUrl") || undefined,
   });
-  const { error } = await supabase.rpc("submit_assignment", {
+  if (!values.textResponse && !values.submittedUrl && !submissionFile) {
+    throw new Error("Add a written response, file, or supporting link before submitting.");
+  }
+
+  if (submissionFile) {
+    const validation = validateFile(submissionFile, {
+      maxBytes: 10 * 1024 * 1024,
+      allowedMimeTypes: [
+        "application/pdf",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        "text/csv",
+        "text/plain",
+        "image/jpeg",
+        "image/png",
+        "image/webp",
+      ],
+    });
+    if (!validation.valid) throw new Error(validation.reason);
+  }
+
+  const { data: versionId, error } = await supabase.rpc("submit_assignment", {
     p_assignment_id: values.assignmentId,
     p_text_response: values.textResponse ?? null,
     p_submitted_url: values.submittedUrl || null,
   });
   if (error) throw error;
+
+  if (submissionFile && versionId) {
+    const filename = normalizeFilename(submissionFile.name);
+    const storagePath = [
+      "organizations",
+      profile.organization_id,
+      "submissions",
+      versionId,
+      `${crypto.randomUUID()}-${filename}`,
+    ].join("/");
+    const { error: uploadError } = await supabase.storage
+      .from("course-files")
+      .upload(storagePath, await submissionFile.arrayBuffer(), {
+        contentType: submissionFile.type,
+        upsert: false,
+      });
+    if (uploadError) throw uploadError;
+
+    const { error: attachmentError } = await supabase
+      .from("submission_attachments")
+      .insert({
+        submission_version_id: versionId,
+        storage_path: storagePath,
+        original_filename: submissionFile.name.slice(0, 255),
+        mime_type: submissionFile.type,
+        byte_size: submissionFile.size,
+      });
+    if (attachmentError) {
+      await supabase.storage.from("course-files").remove([storagePath]);
+      throw attachmentError;
+    }
+  }
   revalidatePath(`/assignments/${values.assignmentId}`);
 }
 
