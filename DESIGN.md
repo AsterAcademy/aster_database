@@ -1,38 +1,43 @@
-# Aster Academy interface direction
+# Aster Academy design system
 
-The portal should look like an intentional academic service, not a generic
-software landing page. Product screens prioritize coursework, deadlines, and
-submission status over decorative presentation.
+Aster is a calm academic product with a memorable front door. The interface
+uses a 70/20/10 balance: 70% clear product UI, 20% illustrated character, and
+10% cinematic depth.
 
-## Visual system
+## Coherent visual language
 
-- Warm neutral page background, white working surfaces, and a navy navigation
-  rail
-- Georgia for page-level headings and Arial for interface text
-- Mathematics, Computer Science, and Humanities use restrained blue, green,
-  and ochre course identifiers
-- Mostly square corners, flat surfaces, and borders used only where they clarify
-  grouping
-- Responsive type and spacing scales, visible focus states, and readable line
-  lengths
+- Ink navy, warm cream, indigo, teal, sunflower, and coral
+- Editorial serif display type paired with a compact system sans-serif
+- Rounded geometry that feels tactile without turning every section into a card
+- Constellation lines, orbital paths, and hand-drawn marks used as wayfinding
+- Mathematics, Computer Science, and Humanities retain distinct blue, green,
+  and ochre subject accents
+- Motion is brief, purposeful, and disabled by reduced-motion preferences
 
-## Patterns to avoid
+## Where expression belongs
 
-- Purple or blue gradients used as decoration
-- Glass effects, glow, and large soft shadows
-- Identical rounded cards for every block of information
-- Decorative icons, star fields, or illustrations without a product purpose
-- Marketing-style hero layouts inside authenticated application screens
-- Vague copy such as “unlock,” “explore,” or “supercharge”
+- Login: one cinematic observatory scene with layered stars and depth
+- Dashboard: a restrained progress orbit and one optional Observatory invitation
+- Courses: subject-colored banners with small constellation details
+- Empty states, confirmations, and milestones: concise, friendly microcopy
+- Observatory: an optional point-and-click learning world with no game controls
 
-## Research references
+Assignment creation, submission, grading, settings, administration, dialogs,
+forms, and tables remain direct, predictable, keyboard accessible, and fast.
 
-- [GOV.UK layout guidance](https://design-system.service.gov.uk/styles/layout/)
-- [GOV.UK type scale](https://design-system.service.gov.uk/styles/type-scale/)
-- [GOV.UK spacing system](https://design-system.service.gov.uk/styles/spacing/)
-- [Atlassian design foundations](https://atlassian.design/foundations)
-- [Carbon file uploader guidance](https://carbondesignsystem.com/components/file-uploader/usage/)
-- [Nielsen Norman Group visual-design principles](https://media.nngroup.com/media/articles/attachments/Principles_Visual_Design-Letter.pdf)
+## Interaction principles
 
-These references support the use of consistent tokens, clear hierarchy,
-responsive layouts, accessible typography, and familiar file-upload controls.
+- Magnetic movement is limited to primary exploratory calls to action on
+  fine-pointer devices
+- Card lift is subtle and never hides information
+- Focus styles remain stronger than hover styles
+- Page entrances use short opacity and translation changes only
+- Interactive scenes provide ordinary links and buttons as their control model
+- The system never depends on animation, hover, or 3D motion to communicate state
+
+## Originality boundary
+
+The implementation borrows broad principles from contemporary interactive
+studios and product systems, never their artwork, characters, branding, page
+compositions, or signature animations. Aster's observatory, learning objects,
+copy, course accents, and motion language are original to this portal.

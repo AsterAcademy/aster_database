@@ -27,11 +27,20 @@ export async function generateMetadata(): Promise<Metadata> {
       url: origin,
       title: "Aster Academy Learning Portal",
       description,
+      images: [
+        {
+          url: "/aster-observatory.png",
+          width: 1536,
+          height: 1024,
+          alt: "Aster Academy Learning Portal observatory",
+        },
+      ],
     },
     twitter: {
-      card: "summary",
+      card: "summary_large_image",
       title: "Aster Academy Learning Portal",
       description,
+      images: ["/aster-observatory.png"],
     },
   };
 }

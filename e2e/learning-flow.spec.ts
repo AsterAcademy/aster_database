@@ -24,7 +24,16 @@ test("student can use the assignment submission window", async ({ page }) => {
     .evaluate((input: HTMLInputElement) => input.files?.length);
   expect(selectedFiles).toBe(1);
   await page.getByRole("button", { name: "Submit work" }).click();
-  await expect(page.getByText("Your work has been submitted.")).toBeVisible();
+  await expect(page.getByText("Work submitted. Nice landing.")).toBeVisible();
+});
+
+test("student can explore the optional observatory without game controls", async ({ page }) => {
+  await page.goto("/observatory");
+  await expect(page.getByRole("heading", { name: "Aster Observatory" })).toBeVisible();
+  await expect(page.getByText("No driving. No game controls.")).toBeVisible();
+  await page.getByRole("button", { name: "Discover Observatory laptop" }).click();
+  await expect(page.getByRole("heading", { name: "The Signal Console" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Open Computer Science" })).toBeVisible();
 });
 
 test("instructor can reach the review and gradebook surfaces", async ({ page }) => {

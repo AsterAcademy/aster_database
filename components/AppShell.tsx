@@ -8,6 +8,7 @@ const sharedLinks = [
   ["/dashboard", "Dashboard"],
   ["/courses", "Courses"],
   ["/calendar", "Calendar"],
+  ["/observatory", "Observatory"],
   ["/notifications", "Notifications"],
   ["/search", "Search"],
 ] as const;
@@ -56,6 +57,11 @@ export function AppShell({
                 activePath === href || activePath.startsWith(`${href}/`)
                   ? "nav-link active"
                   : "nav-link"
+              }
+              aria-current={
+                activePath === href || activePath.startsWith(`${href}/`)
+                  ? "page"
+                  : undefined
               }
             >
               {label}

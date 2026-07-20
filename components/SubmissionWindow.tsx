@@ -48,8 +48,9 @@ export function SubmissionWindow({
 
       {submitted ? (
         <div className="submission-confirmation" role="status">
-          <strong>Your work has been submitted.</strong>
-          <p>You can return to this page to review the submission status.</p>
+          <span className="confirmation-stars" aria-hidden="true">✦ ✧ ✦</span>
+          <strong>Work submitted. Nice landing.</strong>
+          <p>Your timestamp is saved. You can return here to review the submission status.</p>
         </div>
       ) : (
         <>

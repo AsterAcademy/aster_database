@@ -3,6 +3,8 @@ import { createCourse, returnGrade } from "@/app/actions";
 import type { PortalData } from "@/lib/portal-data";
 import { StatusBadge } from "./StatusBadge";
 import { SubmissionWindow } from "./SubmissionWindow";
+import { MagneticLink } from "./MagneticLink";
+import { ObservatoryExperience } from "./ObservatoryExperience";
 
 function PageHeader({
   eyebrow,
@@ -34,19 +36,27 @@ function StudentDashboard({ data }: { data: PortalData }) {
     <>
       <section className="hero-panel">
         <div>
-          <p className="eyebrow">Sunday, July 19 · Student home</p>
+          <p className="eyebrow">Tonight&apos;s flight plan · Student home</p>
           <h1>Good evening, {data.profile.firstName}.</h1>
           <p>You have one assignment due next and three active classes this term.</p>
           <div className="hero-actions">
-            <Link className="button primary" href={`/assignments/${data.assignments[0]?.id}`}>
+            <MagneticLink className="button primary" href={`/assignments/${data.assignments[0]?.id}`}>
               Continue assignment
-            </Link>
+            </MagneticLink>
             <Link className="button secondary" href="/calendar">
               View calendar
+            </Link>
+            <Link className="observatory-text-link" href="/observatory">
+              Visit the Observatory
             </Link>
           </div>
         </div>
         <div className="overall-progress">
+          <span className="progress-orbit" aria-hidden="true">
+            <i />
+            <i />
+            <i />
+          </span>
           <span className="orbit-number">{total ? Math.round((completed / total) * 100) : 0}%</span>
           <span>coursework complete</span>
         </div>
@@ -100,7 +110,7 @@ function StudentDashboard({ data }: { data: PortalData }) {
             <article className={`course-card course-${course.subject}`} key={course.id}>
               <div className="course-card-header">
                 <span>{course.courseCode}</span>
-                <small>{course.announcements ? `${course.announcements} new` : "Up to date"}</small>
+                <small>{course.announcements ? `${course.announcements} new` : "All caught up"}</small>
               </div>
               <div className="course-card-body">
                 <h3>{course.title}</h3>
@@ -118,6 +128,17 @@ function StudentDashboard({ data }: { data: PortalData }) {
           ))}
         </div>
       </section>
+
+      <aside className="observatory-invitation">
+        <div>
+          <p className="eyebrow">A five-minute detour</p>
+          <h2>The observatory is open.</h2>
+          <p>Tap three objects to uncover a small clue for each class. Your dashboard stays exactly where you left it.</p>
+        </div>
+        <MagneticLink className="button secondary" href="/observatory">
+          Step inside
+        </MagneticLink>
+      </aside>
     </>
   );
 }
@@ -167,6 +188,7 @@ function CourseDetail({ data, id }: { data: PortalData; id: string }) {
           <p>{course.instructor} · Aster Academy</p>
         </div>
         <div className="course-banner-stat">
+          <span className="course-orbit" aria-hidden="true"><i /><i /><i /></span>
           <strong>{course.progressCompleted}/{course.progressTotal}</strong>
           <span>assignments complete</span>
         </div>
@@ -348,6 +370,7 @@ function GenericView({ path, data }: { path: string; data: PortalData }) {
 
 export function PortalView({ path, data }: { path: string; data: PortalData }) {
   if (path === "/dashboard") return data.profile.role === "student" ? <StudentDashboard data={data} /> : data.profile.role === "instructor" ? <InstructorDashboard data={data} /> : <AdminDashboard />;
+  if (path === "/observatory") return <ObservatoryExperience />;
   if (path === "/courses") return <CourseList data={data} />;
   if (path.startsWith("/courses/")) return <CourseDetail data={data} id={path.split("/")[2]} />;
   if (path.startsWith("/assignments/")) return <AssignmentDetail data={data} id={path.split("/")[2]} />;
