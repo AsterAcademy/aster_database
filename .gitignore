@@ -1,0 +1,15 @@
+node_modules/
+.next/
+dist/
+.wrangler/
+.vinext/
+.env
+.env.local
+.env.*.local
+playwright-report/
+test-results/
+coverage/
+*.log
+*.tsbuildinfo
+.DS_Store
+work/
